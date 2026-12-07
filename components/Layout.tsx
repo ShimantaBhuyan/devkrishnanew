@@ -10,9 +10,11 @@ import { siteMeta } from "../data/site";
 const ThemeContext = createContext<{
   theme: "dark" | "light";
   toggleTheme: () => void;
+  setTheme: (t: "dark" | "light") => void;
 }>({
   theme: "light",
   toggleTheme: () => {},
+  setTheme: () => {},
 });
 
 export const useTheme = () => useContext(ThemeContext);
@@ -50,7 +52,7 @@ export default function Layout({ children }: { children: React.ReactElement }) {
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
       <div className="flex flex-col items-center min-h-screen max-w-[100%]">
         <Head>
           <title key="title">{siteMeta.title}</title>
