@@ -588,6 +588,7 @@ html[data-theme="light"] .px-swatch {
   margin-top: 18px;
 }
 .px-chips-static li,
+.px-chip-plain,
 .px-chips button {
   font: inherit;
   font-size: 12.5px;
@@ -596,6 +597,10 @@ html[data-theme="light"] .px-swatch {
   border-radius: 999px;
   color: var(--ink);
   background: transparent;
+}
+.px-chip-plain {
+  display: inline-flex;
+  color: var(--muted);
 }
 .px-chips button {
   cursor: pointer;

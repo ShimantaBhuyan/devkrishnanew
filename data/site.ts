@@ -19,8 +19,8 @@ export const socials = [
 export const siteMeta = {
   url: "https://www.devkrishna.in",
   title: "Shimanta Bhuyan — devkrishna",
-  description: `${profile.fullName}, ${currentRole.role} at ${currentRole.company} and serial product builder. Work, weekend projects, skills and how to say hi.`,
+  description: `${profile.fullName}, ${currentRole.role} at ${currentRole.company}. I build products from the database to the pixels: work, weekend builds you can run, the toolbox and how to say hello.`,
   image: "https://www.devkrishna.in/og.png",
-  imageAlt: "Hello world, this is Shimanta. A particle portrait beside the devkrishna homepage headline.",
+  imageAlt: "I build products from the database to the pixels. A particle portrait of Shimanta beside the devkrishna homepage headline.",
   twitter: "@AllDevThings",
 };

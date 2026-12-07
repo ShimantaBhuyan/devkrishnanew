@@ -1,11 +1,8 @@
 import type { GetStaticProps, InferGetStaticPropsType } from "next/types";
 import { pages } from "../../data/pages";
 import { PageShell } from "../../components/PageShell";
-import { Socials } from "../../components/Socials";
-import { Work } from "../../components/Work";
 import { Random } from "../../components/Random";
 import { About } from "../../components/About";
-import { Skills } from "../../components/Skills";
 
 export async function getStaticPaths() {
   return {
@@ -21,9 +18,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 };
 
 const SECTIONS: Record<string, () => JSX.Element> = {
-  work: Work,
-  skills: Skills,
-  contact: Socials,
   random: Random,
   myspace: About,
 };

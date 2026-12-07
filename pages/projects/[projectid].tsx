@@ -40,7 +40,7 @@ export default function ProjectDetail({
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const size = largeImage ? 640 : 320;
   return (
-    <PageShell title={title} lede={subheading} backHref="/projects" backLabel="projects">
+    <PageShell title={title} lede={subheading} backHref="/#lab" backLabel="Lab">
       <div className="dk-figure dk-rise" style={{ ["--i" as string]: 3 }}>
         {zoomable ? (
           <ImageModal src={img} alt={title} width={size} height={size} className="flex" />

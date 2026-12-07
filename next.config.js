@@ -8,6 +8,15 @@ const nextConfig = {
     locales: ["en"],
     defaultLocale: "en",
   },
+  // the old section pages now live as panels on the homepage
+  async redirects() {
+    return [
+      { source: "/space/work", destination: "/#work", permanent: true },
+      { source: "/space/skills", destination: "/#toolbox", permanent: true },
+      { source: "/space/contact", destination: "/#contact", permanent: true },
+      { source: "/projects", destination: "/#lab", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

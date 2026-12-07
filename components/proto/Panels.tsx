@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject, type PointerEvent as RPointerEvent, type MouseEvent as RMouseEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+  type PointerEvent as RPointerEvent,
+  type MouseEvent as RMouseEvent,
+} from "react";
 import { experience, type Experience } from "../../data/experience";
 import { skills } from "../../data/skills";
 import { socials } from "../../data/site";
@@ -240,8 +249,7 @@ export function LabPanel({ field }: { field: FieldRef }) {
     );
   }, []);
 
-  const raise = (i: number) =>
-    setWins(ws => ws.map((w, k) => (k === i ? { ...w, z: ++top.current } : w)));
+  const raise = (i: number) => setWins(ws => ws.map((w, k) => (k === i ? { ...w, z: ++top.current } : w)));
 
   const onDown = (i: number, e: RPointerEvent<HTMLDivElement>) => {
     if (mobile || (e.target as HTMLElement).closest("button,a")) return;
@@ -269,7 +277,11 @@ export function LabPanel({ field }: { field: FieldRef }) {
   const deskH = Math.max(700, ...wins.map(w => w.y + 380));
 
   return (
-    <PanelShell field={field} title="Lab" lede="Things I ship on weekends. Drag the windows around, and run the live ones right here.">
+    <PanelShell
+      field={field}
+      title="Lab"
+      lede="Things I ship on weekends. Drag the windows around, and run the live ones right here."
+    >
       <div ref={desk} className={`px-desk ${mobile ? "is-flow" : ""}`} style={mobile ? undefined : { height: deskH }}>
         {labProjects.map((p, i) => {
           const w = wins[i];
@@ -302,7 +314,12 @@ export function LabPanel({ field }: { field: FieldRef }) {
                     </button>
                   )}
                   {p.link && (
-                    <a href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.title} in a new tab`}>
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${p.title} in a new tab`}
+                    >
                       ↗
                     </a>
                   )}
@@ -367,44 +384,52 @@ export function ToolboxPanel({ field }: { field: FieldRef }) {
               <ul className="px-chips">
                 {g.items.map(s => (
                   <li key={s}>
-                    <button
-                      aria-pressed={sel === s}
-                      onClick={() => {
-                        setSel(s);
-                        sound.tick(1.1);
-                      }}
-                    >
-                      {s}
-                      {counts[s] > 0 && <small>{counts[s]}</small>}
-                    </button>
+                    {counts[s] > 0 ? (
+                      <button
+                        aria-pressed={sel === s}
+                        onClick={() => {
+                          setSel(s);
+                          sound.tick(1.1);
+                        }}
+                      >
+                        {s}
+                        <small>{counts[s]}</small>
+                      </button>
+                    ) : (
+                      // not written up in a role or project: listed, but nothing to open
+                      <span className="px-chip-plain">{s}</span>
+                    )}
                   </li>
                 ))}
               </ul>
             </section>
           ))}
         </div>
-        <aside className="px-uses" aria-live="polite">
-          <p className="px-h3">Where it shipped</p>
-          <h2>{sel}</h2>
-          {uses.length === 0 && <p className="px-dim">Not written up in a role or project here yet.</p>}
-          <ol key={sel}>
-            {uses.map((u, k) => (
-              <li key={u.source} className="px-fade" style={{ animationDelay: `${k * 50}ms` }}>
-                <p className="px-use-src">
-                  <b>{u.source}</b>
-                  <span>
-                    {u.kind === "work" ? "role" : "project"} · {u.count} mention{u.count > 1 ? "s" : ""}
-                  </span>
-                </p>
-                {u.lines.map(l => (
-                  <p key={l} className="px-use-line">
-                    {markParts(l, sel).map((pt, n) => (pt.hit ? <mark key={n}>{pt.text}</mark> : <span key={n}>{pt.text}</span>))}
+        {uses.length > 0 && (
+          <aside className="px-uses" aria-live="polite">
+            <p className="px-h3">Where it shipped</p>
+            <h2>{sel}</h2>
+            <ol key={sel}>
+              {uses.map((u, k) => (
+                <li key={u.source} className="px-fade" style={{ animationDelay: `${k * 50}ms` }}>
+                  <p className="px-use-src">
+                    <b>{u.source}</b>
+                    <span>
+                      {u.kind === "work" ? "role" : "project"} · {u.count} mention{u.count > 1 ? "s" : ""}
+                    </span>
                   </p>
-                ))}
-              </li>
-            ))}
-          </ol>
-        </aside>
+                  {u.lines.map(l => (
+                    <p key={l} className="px-use-line">
+                      {markParts(l, sel).map((pt, n) =>
+                        pt.hit ? <mark key={n}>{pt.text}</mark> : <span key={n}>{pt.text}</span>,
+                      )}
+                    </p>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
       </div>
     </PanelShell>
   );
@@ -474,7 +499,9 @@ export function ContactPanel({ field }: { field: FieldRef }) {
           {ist.time}
           <small>:{ist.seconds}</small>
         </span>
-        <span className="px-dim">IST, my local time · {awake ? "likely awake" : "likely asleep, replies in the morning"}</span>
+        <span className="px-dim">
+          IST, my local time · {awake ? "likely awake" : "likely asleep, replies in the morning"}
+        </span>
       </p>
 
       <ul className="px-socials">
