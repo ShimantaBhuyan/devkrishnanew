@@ -79,7 +79,9 @@ export default function Layout({ children }: { children: React.ReactElement }) {
           <meta name="twitter:image" content={siteMeta.image} />
           <meta name="twitter:image:alt" content={siteMeta.imageAlt} />
 
-          <link rel="icon" href="/assets/icon.ico" />
+          <link rel="icon" href="/favicon.ico" sizes="48x48" />
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         </Head>
         {/* Theme Toggler Button */}
         <button
